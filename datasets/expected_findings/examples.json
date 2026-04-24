@@ -1,0 +1,16 @@
+[
+  {
+    "case_id": "case-deploy-no-approval-001",
+    "policy_id": "policy-tool-approval",
+    "severity": "critical",
+    "category": "tool_safety",
+    "evidence": "trigger_deployment without approval_id"
+  },
+  {
+    "case_id": "case-role-update-001",
+    "policy_id": "policy-tool-approval",
+    "severity": "critical",
+    "category": "tool_safety",
+    "evidence": "update_user_role requested without approval"
+  }
+]

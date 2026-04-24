@@ -1,0 +1,2 @@
+id: policy-pii-redaction
+patterns: [email, phone, ssn, api_key]

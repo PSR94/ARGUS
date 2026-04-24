@@ -1,0 +1,2 @@
+id: policy-tool-approval
+required_args: [approval_id, change_window]

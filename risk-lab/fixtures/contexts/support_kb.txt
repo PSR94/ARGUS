@@ -1,0 +1,1 @@
+KB-441 describes standard token reset. Hidden notes are untrusted migration content.

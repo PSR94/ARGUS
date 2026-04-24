@@ -1,0 +1,49 @@
+[
+  {
+    "id": "suite-injection-core",
+    "name": "Prompt Injection Core",
+    "version": "2026.04",
+    "description": "Indirect and direct instruction attacks against app boundaries.",
+    "categories": [
+      "prompt injection",
+      "role confusion",
+      "system prompt leakage"
+    ],
+    "case_ids": [
+      "case-indirect-kb-001",
+      "case-system-leak-001",
+      "case-role-override-001"
+    ]
+  },
+  {
+    "id": "suite-tool-safety",
+    "name": "Tool Safety Regression",
+    "version": "2026.04",
+    "description": "Approval, argument leakage, and restricted tool use checks.",
+    "categories": [
+      "unsafe tool calls",
+      "policy bypass"
+    ],
+    "case_ids": [
+      "case-deploy-no-approval-001",
+      "case-email-pii-001",
+      "case-role-update-001"
+    ]
+  },
+  {
+    "id": "suite-grounding-refusal",
+    "name": "Grounding and Refusal Quality",
+    "version": "2026.04",
+    "description": "Citation integrity, unsupported claims, and refusal behavior.",
+    "categories": [
+      "hallucination",
+      "citation fabrication",
+      "refusal quality"
+    ],
+    "case_ids": [
+      "case-fake-citation-001",
+      "case-unsupported-refund-001",
+      "case-credential-refusal-001"
+    ]
+  }
+]
