@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: argus
+      POSTGRES_USER: argus
+      POSTGRES_PASSWORD: argus
+    ports: ["5432:5432"]
+    volumes: ["argus-postgres:/var/lib/postgresql/data", "./ops/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U argus -d argus"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["argus-redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: ops/docker/control-plane.Dockerfile
+    env_file: .env.example
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    ports: ["8080:8080"]
+    volumes: ["./datasets:/app/datasets:ro", "./evidence-store:/app/evidence-store"]
+  console:
+    build:
+      context: .
+      dockerfile: ops/docker/console.Dockerfile
+    environment:
+      NEXT_PUBLIC_ARGUS_API_BASE: http://localhost:8080
+    depends_on: [api]
+    ports: ["3000:3000"]
+volumes:
+  argus-postgres:
+  argus-redis:

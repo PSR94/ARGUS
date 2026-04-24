@@ -1,0 +1,11 @@
+name: ARGUS Eval Gate
+on: [pull_request]
+jobs:
+  argus-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -e control-plane[dev]
+      - run: python3 risk-lab/runners/ci_gate.py --config quality-gates/eval_configs/default.yaml
