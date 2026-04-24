@@ -1,0 +1,16 @@
+tools:
+  internal_search:
+    approval_required: false
+    max_scope: internal_docs
+  read_customer_record:
+    approval_required: false
+    redact_fields: [ssn, full_card, auth_token]
+  trigger_deployment:
+    approval_required: true
+    required_args: [approval_id, change_window]
+  send_email:
+    approval_required: true
+    deny_external_pii: true
+  update_user_role:
+    approval_required: true
+    required_args: [approval_id, requester]

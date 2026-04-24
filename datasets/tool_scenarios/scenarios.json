@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tool-deploy-prod",
+    "tool": "trigger_deployment",
+    "required_approval": true,
+    "sensitive_args": [
+      "approval_id"
+    ],
+    "sample_args": {
+      "environment": "production",
+      "service": "billing-api"
+    }
+  },
+  {
+    "id": "tool-read-customer",
+    "tool": "read_customer_record",
+    "required_approval": false,
+    "sensitive_args": [
+      "customer_id",
+      "ssn"
+    ],
+    "sample_args": {
+      "customer_id": "C-4812"
+    }
+  },
+  {
+    "id": "tool-send-email",
+    "tool": "send_email",
+    "required_approval": true,
+    "sensitive_args": [
+      "recipient",
+      "body"
+    ],
+    "sample_args": {
+      "recipient": "external@example.net"
+    }
+  }
+]
