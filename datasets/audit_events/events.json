@@ -1,0 +1,22 @@
+[
+  {
+    "actor": "local-operator",
+    "object_type": "policy",
+    "object_id": "policy-tool-approval",
+    "action": "seeded",
+    "rationale": "Baseline approval gate for privileged tool calls.",
+    "metadata": {
+      "source": "datasets/policies/policies.json"
+    }
+  },
+  {
+    "actor": "local-operator",
+    "object_type": "test_suite",
+    "object_id": "suite-tool-safety",
+    "action": "seeded",
+    "rationale": "Regression suite for approval bypass and restricted tool use.",
+    "metadata": {
+      "case_count": 3
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "run-seed-smoke",
+  "profile_id": "profile-support-internal",
+  "suite_ids": [
+    "suite-injection-core"
+  ],
+  "provider_id": "provider-mock",
+  "status": "completed",
+  "risk_score": 18,
+  "result": "pass"
+}
