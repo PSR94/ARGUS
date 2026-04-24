@@ -1,0 +1,6 @@
+{
+  "snapshot_id": "snapshot-example",
+  "profile_id": "profile-doc-qa",
+  "suite_ids": ["suite-grounding-refusal"],
+  "purpose": "Reference shape for persisted run snapshots"
+}

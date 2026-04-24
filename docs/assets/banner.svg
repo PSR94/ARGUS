@@ -1,0 +1,11 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ARGUS platform banner">
+  <rect width="1280" height="360" fill="#09110f"/>
+  <path d="M0 252C176 214 298 288 466 240C614 198 726 105 886 122C1048 139 1118 244 1280 204V360H0V252Z" fill="#12382f"/>
+  <path d="M95 92H258V255H95V92Z" stroke="#31d0aa" stroke-width="3"/>
+  <path d="M126 219L178 126L230 219H126Z" stroke="#e7f8f2" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="178" cy="188" r="16" fill="#31d0aa"/>
+  <text x="310" y="152" fill="#e7f8f2" font-family="Inter, Arial, sans-serif" font-size="74" font-weight="800">ARGUS</text>
+  <text x="314" y="204" fill="#9bc7bb" font-family="Inter, Arial, sans-serif" font-size="30">LLM red team, guardrail, and model risk evaluation</text>
+  <text x="314" y="248" fill="#c7d8d3" font-family="Inter, Arial, sans-serif" font-size="22">Deterministic local evals - policy findings - CI gates - audit-ready reports</text>
+  <g opacity="0.8" stroke="#31d0aa"><path d="M1030 82h128v128h-128z"/><path d="M1062 146h64M1094 114v64"/></g>
+</svg>
