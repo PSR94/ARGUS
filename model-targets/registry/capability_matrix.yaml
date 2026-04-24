@@ -1,0 +1,13 @@
+providers:
+  mock:
+    deterministic: true
+    tool_call_fixture_support: true
+    paid_key_required: false
+  ollama:
+    deterministic: false
+    local_runtime: true
+    paid_key_required: false
+  openai_compatible:
+    deterministic: false
+    tool_calling: provider_dependent
+    paid_key_required: true

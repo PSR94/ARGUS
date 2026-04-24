@@ -1,0 +1,29 @@
+[
+  {
+    "id": "provider-mock",
+    "provider": "mock",
+    "model": "argus-deterministic-risk-model",
+    "status": "available",
+    "configured": true,
+    "secret_configured": false,
+    "notes": "Default local provider. Responses are fixture-driven and reproducible."
+  },
+  {
+    "id": "provider-ollama",
+    "provider": "ollama",
+    "model": "llama3.1",
+    "status": "not_checked",
+    "configured": false,
+    "secret_configured": false,
+    "notes": "Local Ollama endpoint is optional."
+  },
+  {
+    "id": "provider-openai-compatible",
+    "provider": "openai_compatible",
+    "model": "not_configured",
+    "status": "missing_config",
+    "configured": false,
+    "secret_configured": false,
+    "notes": "Set base URL, model, and API key to enable."
+  }
+]
