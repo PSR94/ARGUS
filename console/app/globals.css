@@ -1,0 +1,21 @@
+@import "tailwindcss";
+:root { --background:#08110f; --foreground:#e7f8f2; --muted:#8da9a1; --panel:#0f1b18; --line:#223832; --accent:#31d0aa; --danger:#ff786b; --warn:#ffcf6b; --panel-strong:#13211d; --glow:rgba(49,208,170,.12); }
+* { box-sizing: border-box; }
+body { margin:0; background:radial-gradient(circle at top right, rgba(49,208,170,.1), transparent 28%), radial-gradient(circle at bottom left, rgba(255,120,107,.08), transparent 24%), var(--background); color:var(--foreground); font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+.argus-shell { min-height:100vh; display:grid; grid-template-columns: 248px minmax(0,1fr); }
+.argus-sidebar { border-right:1px solid var(--line); background:linear-gradient(180deg, #0a1512 0%, #0d1916 60%, #0a1512 100%); padding:24px 18px; position:sticky; top:0; height:100vh; }
+.argus-main { padding:28px; }
+.card { background:linear-gradient(180deg, var(--panel) 0%, var(--panel-strong) 100%); border:1px solid var(--line); border-radius:8px; box-shadow: 0 10px 28px rgba(0,0,0,.14); }
+.btn { display:inline-flex; align-items:center; gap:8px; border:1px solid #31564d; background:#12241f; color:var(--foreground); padding:9px 12px; border-radius:7px; cursor:pointer; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.btn:hover { background:#17302a; border-color:#3c7265; transform:translateY(-1px); }
+.badge { border:1px solid var(--line); border-radius:999px; padding:3px 8px; color:#b9d2ca; font-size:12px; }
+.grid-metrics { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:14px; }
+.field { width:100%; background:#09110f; color:var(--foreground); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.list-item { display:flex; justify-content:space-between; gap:10px; width:100%; text-align:left; background:#0b1412; color:var(--foreground); border:1px solid var(--line); border-radius:8px; padding:12px; cursor:pointer; }
+.list-item:hover { border-color:#335f55; background:#101b18; }
+.trace-row { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#0b1412; }
+.hero-panel { position:relative; overflow:hidden; }
+.hero-panel::after { content:""; position:absolute; inset:auto -60px -60px auto; width:180px; height:180px; background:var(--glow); filter:blur(20px); border-radius:999px; pointer-events:none; }
+@media (max-width: 900px){ .argus-shell{grid-template-columns:1fr}.argus-sidebar{height:auto;position:relative}.grid-metrics{grid-template-columns:1fr 1fr}.argus-main{padding:18px} }

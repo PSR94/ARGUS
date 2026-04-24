@@ -1,0 +1,2 @@
+import { Card, CardBody } from '@/components/ui/card'
+export function MetricCard({label,value,tone='normal'}:{label:string;value:string|number;tone?:'normal'|'danger'|'warn'|'good'}){const color=tone==='danger'?'var(--danger)':tone==='warn'?'var(--warn)':tone==='good'?'var(--accent)':'var(--foreground)';return <Card><CardBody><div style={{color:'var(--muted)',fontSize:13}}>{label}</div><div style={{fontSize:34,fontWeight:800,color,marginTop:8}}>{value}</div></CardBody></Card>}
