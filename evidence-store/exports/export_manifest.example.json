@@ -1,0 +1,7 @@
+{
+  "export_id": "export-example",
+  "run_id": "run-example",
+  "created_by": "local-operator",
+  "contents": ["report", "case_results", "findings", "risk_score"],
+  "redaction_policy": "secret values are excluded from provider metadata"
+}

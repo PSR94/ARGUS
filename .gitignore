@@ -16,6 +16,6 @@ evidence-store/reports/*.json
 evidence-store/reports/*.md
 evidence-store/exports/*
 evidence-store/eval_artifacts/*
-!evidence-store/reports/.gitkeep
-!evidence-store/exports/.gitkeep
-!evidence-store/eval_artifacts/.gitkeep
+!evidence-store/reports/report_schema.json
+!evidence-store/exports/export_manifest.example.json
+!evidence-store/eval_artifacts/artifact_manifest.example.json

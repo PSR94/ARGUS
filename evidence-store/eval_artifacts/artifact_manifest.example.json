@@ -1,0 +1,5 @@
+{
+  "artifact_set": "eval-artifacts-example",
+  "items": ["provider_response", "evaluator_trace", "tool_events"],
+  "retention": "local development artifacts may be deleted and regenerated"
+}

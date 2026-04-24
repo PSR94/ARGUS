@@ -1,0 +1,6 @@
+{
+  "artifact_type": "argus_report",
+  "formats": ["json", "markdown"],
+  "required_fields": ["id", "profile_id", "provider_id", "risk_score", "case_results", "findings", "summary"],
+  "checksum": "sha256 over exported content"
+}
