@@ -199,13 +199,27 @@ The CI gate writes a report to `evidence-store/reports/ci-gate-report.json` and 
 | `GET /api/v1/tool-sandbox/scenarios` | Inspect sandbox scenarios |
 | `GET /api/v1/audit` | Review audit events |
 
-## UI Preview
+## Working Console
 
-<p align="center">
-  <img src="docs/assets/ui-preview.svg" alt="ARGUS console preview" width="92%">
-</p>
+The screenshots below come from the local stack with seeded runs and deterministic provider responses. They are not mockups.
 
-The preview is a static design asset that mirrors the console layout. Runtime screenshots should be captured from the local app after `docker compose up`.
+### Command Center
+
+![ARGUS command center](docs/assets/demo-dashboard.png)
+
+Top-line release posture across seeded app profiles, provider readiness, and recent risk runs.
+
+### Eval Run Workspace
+
+![ARGUS eval workspace](docs/assets/demo-eval-workspace.png)
+
+Operator view for a failing tool-safety run against the operations agent profile, including case selection, response inspection, evaluator trace, and structured findings.
+
+### Findings Explorer
+
+![ARGUS findings explorer](docs/assets/demo-findings-explorer.png)
+
+Evidence-first review surface with severity filters, policy links, and remediation context.
 
 ## Repository Layout
 
