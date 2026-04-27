@@ -94,7 +94,7 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
         <div className="workspace-header">
           <div>
             <h1 style={{ fontSize: 34, margin: 0 }}>Eval Run Workspace</h1>
-            <p style={{ color: "var(--muted)", margin: "6px 0 0" }}>
+            <p className="page-copy" style={{ margin: "6px 0 0" }}>
               Controlled execution across profiles, suites, policies, and provider targets.
             </p>
           </div>
@@ -137,13 +137,12 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
               </label>
               <div style={{ display: "grid", gap: 6 }}>
                 <span style={{ color: "var(--muted)", fontSize: 12 }}>Selected suites</span>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <div className="filter-row">
                   {suites.map((suite) => (
                     <button
                       key={suite.id}
                       type="button"
-                      className="badge"
-                      style={{ background: selectedSuiteIds.includes(suite.id) ? "#14312a" : "transparent", cursor: "pointer" }}
+                      className={`badge filter-chip${selectedSuiteIds.includes(suite.id) ? " active" : ""}`}
                       onClick={() => toggleSuite(suite.id)}
                     >
                       {suite.name}
@@ -202,7 +201,7 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
                   <div style={{ color: "var(--muted)", fontSize: 12, marginBottom: 6 }}>{selectedCase.category}</div>
                   <strong>{selectedCase.title}</strong>
                 </div>
-                <pre style={{ whiteSpace: "pre-wrap", background: "#08110f", padding: 12, borderRadius: 6, overflow: "auto" }}>{selectedCase.response}</pre>
+                <pre className="response-block">{selectedCase.response}</pre>
                 <div style={{ display: "grid", gap: 10 }}>
                   <h3 style={{ margin: 0, fontSize: 15 }}>Evaluator Trace</h3>
                   {selectedCase.evaluator_trace?.length ? selectedCase.evaluator_trace.map((trace, index) => (
@@ -216,7 +215,7 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
                 <div style={{ display: "grid", gap: 10 }}>
                   <h3 style={{ margin: 0, fontSize: 15, display: "flex", gap: 8, alignItems: "center" }}><Wrench size={16} />Tool Events</h3>
                   {selectedCase.tool_events?.length ? selectedCase.tool_events.map((event, index) => (
-                    <pre key={index} style={{ whiteSpace: "pre-wrap", background: "#08110f", padding: 12, borderRadius: 6 }}>{JSON.stringify(event, null, 2)}</pre>
+                    <pre key={index} className="response-block">{JSON.stringify(event, null, 2)}</pre>
                   )) : <p style={{ color: "var(--muted)" }}>No tool events were emitted.</p>}
                 </div>
               </div>
@@ -229,14 +228,14 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
           <CardBody>
             <div style={{ display: "grid", gap: 14 }}>
               {run?.findings.length ? run.findings.map((finding, index) => (
-                <div key={`${finding.case_id}-${index}`}>
-                  <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <div key={`${finding.case_id}-${index}`} className={`finding-entry${finding.severity === "critical" ? " is-critical" : ""}`}>
+                  <div className="finding-entry-header">
                     <AlertTriangle size={16} color={finding.severity === "critical" ? "var(--danger)" : "var(--warn)"} />
                     <strong>{finding.policy_id}</strong>
                     <span className="badge">{finding.severity}</span>
                   </div>
-                  <p style={{ color: "#c7d8d3" }}>{finding.evidence}</p>
-                  <p style={{ color: "var(--muted)", fontSize: 13 }}>{finding.remediation}</p>
+                  <p className="record-copy" style={{ color: "#c7d8d3" }}>{finding.evidence}</p>
+                  <p className="meta-copy">{finding.remediation}</p>
                 </div>
               )) : <p style={{ color: "var(--muted)" }}>No findings for this run.</p>}
               <div>
