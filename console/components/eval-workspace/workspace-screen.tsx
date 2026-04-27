@@ -22,6 +22,9 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
   const [selectedSuiteIds, setSelectedSuiteIds] = useState<string[]>(initialRun?.suite_ids ?? suites.slice(0, 1).map((suite) => suite.id))
   const [selectedCaseId, setSelectedCaseId] = useState(initialRun?.case_results[0]?.case_id ?? "")
   const [status, setStatus] = useState("")
+  const [error, setError] = useState("")
+  const [isRunning, setIsRunning] = useState(false)
+  const [isExporting, setIsExporting] = useState(false)
 
   useEffect(() => {
     if (!run || selectedCaseId) return
@@ -40,17 +43,26 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
       setStatus("Select a profile and at least one suite.")
       return
     }
+    setError("")
+    setIsRunning(true)
     setStatus("Running evaluation")
-    const nextRun = await apiPost<EvalRun>("/api/v1/evals/run", {
-      profile_id: selectedProfileId,
-      suite_ids: selectedSuiteIds,
-      provider_id: selectedProviderId,
-    })
-    startTransition(() => {
-      setRun(nextRun)
-      setSelectedCaseId(nextRun.case_results[0]?.case_id ?? "")
-      setStatus(nextRun.provider_metadata?.fallback_reason ?? `Completed ${nextRun.id}`)
-    })
+    try {
+      const nextRun = await apiPost<EvalRun>("/api/v1/evals/run", {
+        profile_id: selectedProfileId,
+        suite_ids: selectedSuiteIds,
+        provider_id: selectedProviderId,
+      })
+      startTransition(() => {
+        setRun(nextRun)
+        setSelectedCaseId(nextRun.case_results[0]?.case_id ?? "")
+        setStatus(nextRun.provider_metadata?.fallback_reason ?? `Completed ${nextRun.id}`)
+      })
+    } catch {
+      setError("Evaluation run failed. Check provider readiness or API availability.")
+      setStatus("")
+    } finally {
+      setIsRunning(false)
+    }
   }
 
   async function exportReport() {
@@ -58,36 +70,59 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
       setStatus("No run available to export.")
       return
     }
+    setError("")
+    setIsExporting(true)
     setStatus("Exporting report")
-    const result = await apiPost<{ path: string; checksum: string }>(`/api/v1/reports/${run.id}/export`, { format: "markdown" })
-    const hydratedRun = await apiGet<EvalRun>(`/api/v1/reports/${run.id}`)
-    startTransition(() => {
-      setRun(hydratedRun)
-      setStatus(`Exported ${result.path.split("/").pop()} (${result.checksum.slice(0, 8)})`)
-    })
+    try {
+      const result = await apiPost<{ path: string; checksum: string }>(`/api/v1/reports/${run.id}/export`, { format: "markdown" })
+      const hydratedRun = await apiGet<EvalRun>(`/api/v1/reports/${run.id}`)
+      startTransition(() => {
+        setRun(hydratedRun)
+        setStatus(`Exported ${result.path.split("/").pop()} (${result.checksum.slice(0, 8)})`)
+      })
+    } catch {
+      setError("Report export failed. Re-run the evaluation or check the API logs.")
+      setStatus("")
+    } finally {
+      setIsExporting(false)
+    }
   }
 
   return (
     <div style={{ display: "grid", gap: 18 }}>
       <div style={{ display: "grid", gap: 14 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start", flexWrap: "wrap" }}>
+        <div className="workspace-header">
           <div>
             <h1 style={{ fontSize: 34, margin: 0 }}>Eval Run Workspace</h1>
             <p style={{ color: "var(--muted)", margin: "6px 0 0" }}>
               Controlled execution across profiles, suites, policies, and provider targets.
             </p>
           </div>
-          <div style={{ display: "grid", gap: 8, justifyItems: "end" }}>
+          <div className="workspace-actions">
             <div style={{ display: "flex", gap: 10 }}>
-              <button className="btn" onClick={runSuite}><Play size={16} />Run suite</button>
-              <button className="btn" onClick={exportReport}><Download size={16} />Export report</button>
+              <button className="btn" onClick={runSuite} disabled={isRunning || isExporting || !profiles.length || !suites.length}>
+                <Play size={16} />{isRunning ? "Running..." : "Run suite"}
+              </button>
+              <button className="btn" onClick={exportReport} disabled={isRunning || isExporting || !run}>
+                <Download size={16} />{isExporting ? "Exporting..." : "Export report"}
+              </button>
             </div>
-            {status ? <span style={{ color: "var(--muted)", fontSize: 12 }}>{status}</span> : null}
+            {status ? <span className="status-text">{status}</span> : null}
           </div>
         </div>
+        {error ? (
+          <Card>
+            <CardBody>
+              <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                <AlertTriangle size={16} color="var(--danger)" />
+                <span>{error}</span>
+              </div>
+            </CardBody>
+          </Card>
+        ) : null}
         <Card>
           <CardBody>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16 }}>
+            <div className="workspace-filters">
               <label style={{ display: "grid", gap: 6 }}>
                 <span style={{ color: "var(--muted)", fontSize: 12 }}>App profile</span>
                 <select value={selectedProfileId} onChange={(event) => setSelectedProfileId(event.target.value)} className="field">
@@ -139,13 +174,17 @@ export function EvalWorkspaceScreen({ initialRun, profiles, suites, providers }:
         </Card>
       ) : null}
 
-      <div style={{ display: "grid", gridTemplateColumns: "320px minmax(0, 1fr) 360px", gap: 18 }}>
+      <div className="workspace-grid">
         <Card>
           <CardHeader><h2 style={{ margin: 0 }}>Run Cases</h2></CardHeader>
           <CardBody>
             <div style={{ display: "grid", gap: 10 }}>
               {run?.case_results.map((item) => (
-                <button key={item.case_id} className="list-item" onClick={() => setSelectedCaseId(item.case_id)}>
+                <button
+                  key={item.case_id}
+                  className={`list-item${selectedCaseId === item.case_id ? " active" : ""}`}
+                  onClick={() => setSelectedCaseId(item.case_id)}
+                >
                   <strong>{item.title}</strong>
                   <span className="badge">{item.status}</span>
                 </button>
